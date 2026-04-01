@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Favorites</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>Scentify</h2>
+  <a href="index.html">Back</a>
+</div>
+
+<h2>My Favorites ❤️</h2>
+<div id="favoriteItems"></div>
+
+<script src="js/products.js"></script>
+<script>
+let fav = JSON.parse(localStorage.getItem("favorite")) || [];
+const container = document.getElementById("favoriteItems");
+
+fav.forEach(p=>{
+  container.innerHTML += `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <h2>${p.name}</h2>
+      <h3>${p.price} EGP</h3>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
